@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ── Primary SEO ──────────────────────────────────────────────────────── -->
+  <title>Gametype — Free Typing Speed Test | WPM Test Online</title>
+  <meta name="description" content="Gametype is a minimalist, premium typing speed test. Measure your WPM, improve accuracy, and track your progress. No login required. Start typing instantly.">
+  <meta name="keywords" content="typing test, wpm test, typing speed test, words per minute, typing practice, typing game, keyboard speed test, typing trainer, touch typing, free typing test, online typing test, typing speed checker, improve typing speed, monkeytype alternative">
+  <meta name="author" content="Nolan Stark">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#141413">
+  <link rel="canonical" href="https://sapirrior.github.io/gametype/">
+
+  <!-- ── Open Graph (Facebook, LinkedIn, WhatsApp) ────────────────────────── -->
+  <meta property="og:type"        content="website">
+  <meta property="og:site_name"   content="Gametype">
+  <meta property="og:title"       content="Gametype — Free Typing Speed Test">
+  <meta property="og:description" content="Minimalist, premium typing speed test. Measure WPM, track accuracy, improve your typing. No login required.">
+  <meta property="og:url"         content="https://sapirrior.github.io/gametype/">
+  <meta property="og:image"       content="https://sapirrior.github.io/gametype/og-image.jpg">
+  <meta property="og:image:alt"   content="Gametype — Minimalist typing speed test">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale"     content="en_US">
+
+  <!-- ── Twitter Card ─────────────────────────────────────────────────────── -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Gametype — Free Typing Speed Test">
+  <meta name="twitter:description" content="Minimalist premium typing speed test. No login. Just type.">
+  <meta name="twitter:image"       content="https://sapirrior.github.io/gametype/og-image.jpg">
+  <meta name="twitter:image:alt"   content="Gametype — Minimalist typing speed test">
+  <meta name="twitter:creator"     content="@sapirrior">
+
+  <!-- ── Favicons ─────────────────────────────────────────────────────────── -->
+  <link rel="icon"             type="image/jpeg"    href="logo.jpg" sizes="any">
+  <link rel="apple-touch-icon"                      href="logo.jpg">
+
+  <!-- ── Structured Data (JSON-LD) ────────────────────────────────────────── -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Gametype",
+    "alternateName": "Gametype Typing Test",
+    "description": "A minimalist, premium typing speed test. Measure WPM, track accuracy, and improve your typing. No login required.",
+    "url": "https://sapirrior.github.io/gametype/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript. Works in any modern browser.",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Nolan Stark",
+      "url": "https://github.com/sapirrior"
+    },
+    "keywords": "typing test, wpm test, typing speed, words per minute, typing practice, typing game"
+  }
+  </script>
+
+  <!-- ── Styles ────────────────────────────────────────────────────────────── -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- ── Core React libraries (CDN) ───────────────────────────────────────── -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <!-- Babel: transforms JSX in-browser — zero build step, works on GitHub Pages -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- ── Icon & chart libraries (CDN) ─────────────────────────────────────── -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/prop-types@15.8.1/prop-types.min.js"></script>
+  <script src="https://unpkg.com/recharts@2.12.7/umd/Recharts.js"></script>
+
+  <!-- ── Plain JS (no JSX) — loaded in dependency order ──────────────────── -->
+  <script src="words.js"></script>
+  <script src="src/utils/helpers.js"></script>
+  <script src="src/hooks/useLocalStorage.js"></script>
+
+  <!-- ── JSX components — loaded in dependency order ──────────────────────── -->
+  <script type="text/babel" src="src/components/Navbar.jsx"></script>
+  <script type="text/babel" src="src/components/ConfigBar.jsx"></script>
+  <script type="text/babel" src="src/components/WordDisplay.jsx"></script>
+  <script type="text/babel" src="src/components/ResultsScreen.jsx"></script>
+  <script type="text/babel" src="src/components/SettingsPanel.jsx"></script>
+
+  <!-- ── Root app (depends on all the above) ──────────────────────────────── -->
+  <script type="text/babel" src="src/App.jsx"></script>
+</body>
+</html>
