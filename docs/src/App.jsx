@@ -143,12 +143,29 @@ function App() {
     cursorRafRef.current = requestAnimationFrame(() => {
       const container = wordsContainerRef.current;
       if (!container) return;
-      const pr = container.getBoundingClientRect();
 
+      const rowEl = container.querySelector('.words-row');
       const wordEl = activeWordRef.current;
-      if (!wordEl) return;
-      const wr  = wordEl.getBoundingClientRect();
-      const top = wr.top - pr.top;
+      if (!wordEl || !rowEl) return;
+
+      const pr = container.getBoundingClientRect();
+      const wr = wordEl.getBoundingClientRect();
+      const rr = rowEl.getBoundingClientRect();
+
+      // Calculate vertical row translation to keep active line centered on the 2nd line
+      const relativeWordTop = wr.top - rr.top;
+      const lineWordHeight = wr.height || 36;
+      const targetTop = lineWordHeight; // i.e., line 2 index
+
+      let translateY = 0;
+      if (relativeWordTop > targetTop) {
+        translateY = -(relativeWordTop - targetTop);
+      }
+
+      rowEl.style.transform = `translateY(${translateY}px)`;
+
+      // Set caret Y relative to outer container (math-based offset)
+      const top = relativeWordTop + translateY;
 
       const charEl = activeCharRef.current;
       const left   = charEl
