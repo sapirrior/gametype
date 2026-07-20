@@ -113,6 +113,62 @@ window.GameComponents.SettingsPanel = function SettingsPanel({
             </div>
           </div>
 
+          {/* Content Options */}
+          <div className="settings-section">
+            <span className="settings-label">Content</span>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              {[
+                ['punctuation', 'Punctuation (commas, periods, caps)'],
+                ['numbers', 'Numbers (inject random numbers)'],
+              ].map(([k, label]) => (
+                <label
+                  key={k}
+                  style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', cursor: 'pointer', fontSize: '0.875rem' }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={settings[k] || false}
+                    onChange={e => setSettings(prev => ({ ...prev, [k]: e.target.checked }))}
+                    style={{ accentColor: 'var(--accent)', width: 15, height: 15 }}
+                  />
+                  {label}
+                </label>
+              ))}
+            </div>
+          </div>
+
+          {/* Stop on Error */}
+          <div className="settings-section">
+            <span className="settings-label">Stop on Error</span>
+            <div className="settings-options-grid">
+              {['off', 'letter', 'word'].map(s => (
+                <button
+                  key={s}
+                  className={`settings-option-btn ${settings.stopOnError === s ? 'active' : ''}`}
+                  onClick={() => setSettings(prev => ({ ...prev, stopOnError: s }))}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Confidence Mode */}
+          <div className="settings-section">
+            <span className="settings-label">Confidence Mode</span>
+            <div className="settings-options-grid">
+              {['off', 'on', 'max'].map(c => (
+                <button
+                  key={c}
+                  className={`settings-option-btn ${settings.confidenceMode === c ? 'active' : ''}`}
+                  onClick={() => setSettings(prev => ({ ...prev, confidenceMode: c }))}
+                >
+                  {c === 'off' ? 'off' : c === 'on' ? 'on (word)' : 'max (no backspace)'}
+                </button>
+              ))}
+            </div>
+          </div>
+
           {/* Interface toggles */}
           <div className="settings-section">
             <span className="settings-label">Interface</span>

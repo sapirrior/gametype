@@ -91,7 +91,12 @@ function App() {
     const list = settingsRef.current.wordList === 'eng1000'
       ? window.WORDS.eng1000
       : window.WORDS.eng200;
-    const shuffled = [...list].sort(() => Math.random() - 0.5).slice(0, 120);
+    const shuffledRaw = [...list].sort(() => Math.random() - 0.5).slice(0, 120);
+    const shuffled = window.GameUtils.applyPunctuationAndNumbers(
+      shuffledRaw,
+      settingsRef.current.punctuation,
+      settingsRef.current.numbers
+    );
 
     typedTextRef.current  = '';
     secondsRef.current    = 0;
@@ -112,7 +117,7 @@ function App() {
   generateWordsRef.current = generateWords;
 
   // Re-generate when mode settings change
-  useEffect(() => { generateWords(); }, [settings.wordList, settings.timeLimit]);
+  useEffect(() => { generateWords(); }, [settings.wordList, settings.timeLimit, settings.punctuation, settings.numbers]);
 
   // ─── Focus ────────────────────────────────────────────────────────────────────
   useEffect(() => {
@@ -180,7 +185,7 @@ function App() {
       }
     }, 1000);
 
-    // WPM timeline snapshot every 3s for the results chart
+    // WPM timeline snapshot every 1s for the results chart
     timelineRef.current = setInterval(() => {
       const elapsed = secondsRef.current;
       if (elapsed < 1) return;
@@ -189,7 +194,7 @@ function App() {
       const expected = wordsRef.current.slice(0, tWds.length).join(' ');
       const correct  = countCorrectChars(typed, expected);
       setChartData(prev => [...prev, { time: elapsed, wpm: calculateWPM(correct, elapsed) }]);
-    }, 3000);
+    }, 1000);
 
     // Pace ghost caret interval
     const pw = settingsRef.current.paceWPM;
@@ -247,23 +252,43 @@ function App() {
       }
 
       if (gs === 'completed') return;
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      
+      const isWordBackspace = (e.ctrlKey || e.metaKey) && e.key === 'Backspace';
+      if (e.ctrlKey || e.metaKey || e.altKey) {
+        if (!isWordBackspace) return;
+      }
       if (e.key.length > 1 && e.key !== 'Backspace') return;
 
       const typed  = typedTextRef.current;
       const wds    = wordsRef.current;
       const sett   = settingsRef.current;
 
+      const tWds   = typed.split(' ');
+      const cwIdx  = tWds.length - 1;
+      const cwT    = tWds[cwIdx] || '';
+      const cwW    = wds[cwIdx]  || '';
+
       // Start game on first printable key
       if (gs === 'idle' && e.key !== 'Backspace') {
         startGameRef.current();
       }
 
-      // Backspace — freely crosses word boundaries
+      // Backspace — respecting Confidence Mode and supporting Ctrl+Backspace
       if (e.key === 'Backspace') {
         e.preventDefault();
+        if (sett.confidenceMode === 'max') return;
+        if (sett.confidenceMode === 'on' && typed.endsWith(' ')) return;
         if (typed.length === 0) return;
-        const next = typed.slice(0, -1);
+
+        let next;
+        if (e.ctrlKey || e.metaKey) {
+          const trimmed = typed.endsWith(' ') ? typed.slice(0, -1) : typed;
+          const lastSpace = trimmed.lastIndexOf(' ');
+          next = lastSpace === -1 ? '' : typed.substring(0, lastSpace + 1);
+        } else {
+          next = typed.slice(0, -1);
+        }
+
         typedTextRef.current = next;
         setTypedText(next);
         return;
@@ -273,8 +298,12 @@ function App() {
       if (e.key === ' ') {
         e.preventDefault();
         if (typed.length === 0 || typed.endsWith(' ')) return;
-        const tWds = typed.split(' ');
-        if (tWds.length >= wds.length) return;
+
+        // Stop on Error: word (prevent space if current word has errors)
+        if (sett.stopOnError === 'word') {
+          const hasErrors = cwT !== cwW.slice(0, cwT.length) || cwT.length !== cwW.length;
+          if (hasErrors) return;
+        }
 
         const next = typed + ' ';
         typedTextRef.current = next;
@@ -283,7 +312,12 @@ function App() {
         // Replenish word pool when near the end
         if (tWds.length >= wds.length - 15) {
           const list = sett.wordList === 'eng1000' ? window.WORDS.eng1000 : window.WORDS.eng200;
-          const extra = [...list].sort(() => Math.random() - 0.5).slice(0, 60);
+          const extraRaw = [...list].sort(() => Math.random() - 0.5).slice(0, 60);
+          const extra = window.GameUtils.applyPunctuationAndNumbers(
+            extraRaw,
+            sett.punctuation,
+            sett.numbers
+          );
           setWords(prev => {
             const nxt = [...prev, ...extra];
             wordsRef.current = nxt;
@@ -293,11 +327,16 @@ function App() {
         return;
       }
 
+      // Stop on Error: letter (ignore keypress if it doesn't match expected char)
+      if (sett.stopOnError === 'letter') {
+        const expectedChar = cwT.length < cwW.length ? cwW[cwT.length] : ' ';
+        if (e.key !== expectedChar) {
+          e.preventDefault();
+          return;
+        }
+      }
+
       // Regular character — cap overflow per word at +8 chars
-      const tWds   = typed.split(' ');
-      const cwIdx  = tWds.length - 1;
-      const cwT    = tWds[cwIdx] || '';
-      const cwW    = wds[cwIdx]  || '';
       if (cwT.length >= cwW.length + 8) return;
 
       const next = typed + e.key;
