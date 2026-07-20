@@ -341,7 +341,7 @@ header {
 .caret-cursor.underline {
   height: 2.5px;
   border-radius: 2px;
-  top: calc(0.27em + 1.4em);
+  transform: translateY(1.25em);
   width: 0.65em;
   background-color: var(--accent);
 }
