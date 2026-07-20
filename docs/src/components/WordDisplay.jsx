@@ -43,7 +43,8 @@ window.GameComponents.WordDisplay = function WordDisplay({
       {/* Focus overlay */}
       {!isFocused && (
         <div className="focus-banner">
-          <span>Click to focus and start typing</span>
+          <span className="focus-banner-desktop">Click to focus and start typing</span>
+          <span className="focus-banner-mobile">Tap the keyboard icon above to start typing</span>
         </div>
       )}
 
@@ -148,7 +149,10 @@ window.GameComponents.WordDisplay = function WordDisplay({
         className="hidden-input"
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
-        readOnly
+        autoComplete="off"
+        autoCorrect="off"
+        autoCapitalize="off"
+        spellCheck="false"
         tabIndex={-1}
       />
     </div>

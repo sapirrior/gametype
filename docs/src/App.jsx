@@ -121,6 +121,13 @@ function App() {
     }
   }, [isFocused]);
 
+  const showKeyboard = () => {
+    setIsFocused(true);
+    if (inputRef.current) {
+      inputRef.current.focus();
+    }
+  };
+
   // ─── Cursor positioning (rAF) ─────────────────────────────────────────────────
   // top  ← activeWordRef  (stable vertical rail for the whole line)
   // left ← activeCharRef  (precise horizontal per character)
@@ -327,6 +334,7 @@ function App() {
         setSettings={setSettings}
         onRestart={generateWords}
         onOpenSettings={() => setIsSettingsOpen(true)}
+        onShowKeyboard={showKeyboard}
       />
 
       {gameState !== 'completed' ? (

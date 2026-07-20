@@ -5,7 +5,7 @@
 
 window.GameComponents = window.GameComponents || {};
 
-window.GameComponents.Navbar = function Navbar({ settings, setSettings, onRestart, onOpenSettings }) {
+window.GameComponents.Navbar = function Navbar({ settings, setSettings, onRestart, onOpenSettings, onShowKeyboard }) {
   const isDark = settings.theme === 'dark';
 
   return (
@@ -13,6 +13,15 @@ window.GameComponents.Navbar = function Navbar({ settings, setSettings, onRestar
       <span className="logo" onClick={onRestart}>Gametype</span>
 
       <div className="nav-right">
+        {/* Show keyboard — mobile/touch screens only */}
+        <button
+          className="icon-btn keyboard-btn"
+          title="Show keyboard"
+          onClick={onShowKeyboard}
+        >
+          <i data-lucide="keyboard" style={{ width: 18, height: 18 }}></i>
+        </button>
+
         {/* Theme toggle */}
         <button
           className="icon-btn"
